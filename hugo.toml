@@ -1,0 +1,17 @@
+baseURL = 'https://fullstackaiexpert.github.io/'
+languageCode = 'en'
+title = 'Saleh Galiwala | Full-Stack & AI Engineer'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+[params]
+  name = 'Saleh Galiwala'
+  description = 'Independent senior full-stack developer and AI automation engineer in India. Web and mobile applications, API integrations, WordPress, Laravel, e-commerce and infrastructure.'
+  github = 'https://github.com/salehgaliwala'
+  location = 'India · Working internationally'
+  # Optional: set these only after creating your accounts.
+  googleVerification = ''
+[markup.goldmark.renderer]
+  unsafe = false
+[sitemap]
+  changefreq = 'monthly'
+  filename = 'sitemap.xml'

@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := .Title }}{{ if not .IsHome }}{{ $title = printf "%s | Saleh Galiwala" .Title }}{{ end }}
+{{ $desc := .Description | default .Site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "insights") }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:image" content="{{ "social.png" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ "social.png" | absURL }}">
+<meta name="theme-color" content="#101d2b">
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+<link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
+{{ if .Site.Params.googleVerification }}<meta name="google-site-verification" content="{{ .Site.Params.googleVerification }}">{{ end }}
+{{ if .IsHome }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Person" "name" .Site.Params.name "url" .Permalink "jobTitle" "Senior Full-Stack Developer and AI Engineer" "sameAs" (slice .Site.Params.github) "knowsAbout" (slice "Laravel" "WordPress" "AI automation" "Node.js" "API integration" "Mobile development" "Docker") | jsonify | safeJS }}</script>{{ else }}
+{{ $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" .Site.Home.Permalink) }}
+{{ if and .IsPage .CurrentSection (ne .CurrentSection .Site.Home) }}{{ $items = $items | append (dict "@type" "ListItem" "position" 2 "name" .CurrentSection.Title "item" .CurrentSection.Permalink) }}{{ end }}
+{{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}</script>
+{{ end }}
+{{ if and .IsPage (eq .Section "insights") }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $desc "mainEntityOfPage" .Permalink "author" (dict "@type" "Person" "name" .Site.Params.name "url" .Site.Home.Permalink) "datePublished" (.Date.Format "2006-01-02") | jsonify | safeJS }}</script>{{ end }}

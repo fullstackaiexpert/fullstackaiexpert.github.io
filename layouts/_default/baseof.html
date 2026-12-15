@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="{{ "/" | relURL }}"><span class="monogram">sg<span>.</span></span><span>Saleh Galiwala<small>Independent software engineer</small></span></a>
+<button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav id="nav-links" aria-label="Main navigation"><a href="{{ "/services/" | relURL }}">Services</a><a href="{{ "/projects/" | relURL }}">Work</a><a href="{{ "/insights/" | relURL }}">Insights</a><a href="{{ "/about/" | relURL }}">About</a><a class="nav-contact" href="{{ "/contact/" | relURL }}">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="site-footer"><div class="container footer-inner"><div><a class="brand" href="{{ "/" | relURL }}"><span class="monogram">sg<span>.</span></span><span>Saleh Galiwala</span></a><p>Independent developer · India · International clients</p></div><div class="footer-links"><a href="{{ .Site.Params.github }}">GitHub ↗</a><a href="{{ "/contact/" | relURL }}">Contact</a><a href="{{ "/privacy/" | relURL }}">Privacy</a></div></div><div class="container copyright">© {{ now.Year }} Saleh Galiwala.</div></footer>
+<script src="{{ "js/site.js" | relURL }}" defer></script>
+</body>
+</html>
